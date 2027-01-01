@@ -1,16 +1,26 @@
-# Fresh Sips — Frontend
+# Fresh Sips — Firebase Backend
 
-A responsive HTML/CSS/JavaScript storefront for **non-alcoholic sparkling drinks**. It connects to Firebase Firestore for product reads and demo-order writes.
+Firebase configuration and server-side starter for the Fresh Sips non-alcoholic beverage storefront.
 
-## Setup
-1. Create a Firebase project and register a Web app.
-2. Enable Cloud Firestore.
-3. Copy `js/firebase-config.example.js` to `js/firebase-config.js` and paste your Firebase web config.
-4. Apply the Firestore rules from the backend ZIP.
-5. Seed the `products` collection using the sample documents in `products.json`.
-6. Serve this folder with a local static server (for example VS Code Live Server). ES modules generally do not work from `file://`.
+## Requirements
+- Node.js 20+
+- Firebase CLI (`npm install -g firebase-tools`)
+- A Firebase project with Firestore enabled
 
-## Notes
-- The checkout writes a demo order only; it does not collect payment.
-- Do not put service-account credentials in frontend code.
-- The Firebase config is public client configuration; secure data with Firestore rules and App Check.
+## Deploy
+1. Run `firebase login`.
+2. Run `firebase use --add` and select your project.
+3. From this folder, run `cd functions && npm install && cd ..`.
+4. Deploy rules and functions: `firebase deploy`.
+5. Create a `products` collection in Firestore using the sample documents. Use each JSON `id` as its document ID.
+
+## Collections
+- `products/{productId}` — public active catalog items.
+- `orders/{orderId}` — demo order records.
+
+## Security / production notes
+- The included browser checkout writes a `demo_pending` order. The rules constrain its shape but this is a learning/demo setup, not production order processing.
+- The callable `createDemoOrder` function demonstrates authoritative server-side price lookup. Before using it, update the frontend to call this function instead of writing directly to `orders`.
+- For a real commerce system, require authenticated customers, enable App Check, add abuse/rate limiting, validate delivery addresses and inventory on the server, and integrate a compliant payment provider.
+- Never ship Firebase Admin service-account keys to the browser or commit them to source control.
+- This starter is for non-alcoholic beverages only.
