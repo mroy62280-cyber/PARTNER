@@ -1,0 +1,5 @@
+[
+  {"id":"citrus-spark","name":"Citrus Spark","description":"Bright citrus notes with a crisp sparkling finish.","price":249,"tone":"#d5a64f","active":true},
+  {"id":"berry-blush","name":"Berry Blush","description":"A lively blend of berries and delicate bubbles.","price":279,"tone":"#a65e66","active":true},
+  {"id":"orchard-green","name":"Orchard Green","description":"Fresh apple and botanical-inspired flavour.","price":259,"tone":"#7e9560","active":true}
+]
